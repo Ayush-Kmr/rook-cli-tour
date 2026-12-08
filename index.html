@@ -34,7 +34,7 @@ body{background:radial-gradient(120% 80% at 50% 0%,#151826 0%,var(--bg) 60%);col
 .on .caret{animation:bl 1.05s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
 .hint{color:#4d5266}
-.art{color:var(--acc);line-height:1.12}
+.art{color:var(--acc);line-height:1.05}
 table{border-collapse:collapse;margin:2px 0}
 th{color:var(--dim);font-weight:400;text-align:left;padding:0 22px 0 0;border-bottom:1px solid #2a2d3c}
 td{padding:0 22px 0 0;white-space:nowrap}
@@ -45,6 +45,9 @@ td{padding:0 22px 0 0;white-space:nowrap}
 .st .ses{flex:none;background:var(--acc);color:#10121c;font-weight:700;padding:0 10px}
 .tabs{flex:1;display:flex;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none}
+.row{display:flex;max-width:680px}.row .tm{margin-left:auto;padding-left:2ch;flex:none}
+.hr{white-space:nowrap;overflow:hidden}
 .st button{font:inherit;color:#9aa0b4;background:none;border:0;padding:0 9px;cursor:pointer;white-space:nowrap;height:30px}
 .st button:hover{color:#fff;background:#262938}
 .st button:focus-visible{outline:1px solid var(--acc);outline-offset:-2px}
@@ -84,7 +87,7 @@ const BANNER=`    ███▄███▄███
     ███████████
    █████████████
   ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄`;
-const sc=(id,t,v,s)=>['sp',`${id} ${t}`,700+((id.charCodeAt(5)*97)%900),(v=='p'?ok:v=='f'?ko:uv)(`${id} ${t.padEnd(46)} <span class="d">${s}</span>`)];
+const sc=(id,t,v,s)=>['sp',`${id} ${t}`,700+((id.charCodeAt(5)*97)%900),`<span class="row"><span>${(v=='p'?ok:v=='f'?ko:uv)(id+' '+t)}</span><span class="tm d">${s}</span></span>`];
 const STEPS=[
  {id:'install',nm:'install',about:['Install with one Homebrew line, then check the environment.','doctor starts nothing; it just reports what it can reach.'],cmds:[
   {c:'brew install lambdatest/rook/rook',o:[['d','==> Tapping lambdatest/rook'],['pb','==> Downloading rook-0.1.26.arm64_sonoma.bottle.tar.gz'],['sp','Installing rook',900,'<span class="k">==></span> Installing rook from lambdatest/rook'],['o','🍺  /opt/homebrew/Cellar/rook/0.1.26: 3 files, 61.2MB']]},
@@ -137,7 +140,7 @@ function drawLive(){
   const g=!busy&&exp.startsWith(buf)?exp.slice(buf.length):'';
   live.innerHTML=busy?'':PS+`<span class="c">${esc(buf)}</span><span class="caret"></span><span class="ghost">${esc(g)}</span>`+(!busy&&!buf&&exp?'<span class="hint">   ⏎</span>':'');
   scroll()}
-function header(i){const s=STEPS[i];add('');add(`# ── <b>${i+1}/${STEPS.length} · ${s.nm}</b> ${'─'.repeat(Math.max(4,40-s.nm.length))}`,'cm');s.about.forEach(a=>add('# '+esc(a),'cm'))}
+function header(i){const s=STEPS[i];add('');add(`# ── <b>${i+1}/${STEPS.length} · ${s.nm}</b> ${'─'.repeat(Math.max(4,40-s.nm.length))}`,'cm hr');s.about.forEach(a=>add('# '+esc(a),'cm'))}
 async function typeOut(text,t){buf='';drawLive();await wait(350);for(const ch of text){if(t!==tok)return false;buf+=ch;drawLive();await wait(ch===' '?55:32)}await wait(380);return t===tok}
 async function exec(k,t){
   const cmd=CMDS[k];busy=true;add(PS+`<span class="c">${esc(cmd.c)}</span>`);buf='';kb.value='';drawLive();
